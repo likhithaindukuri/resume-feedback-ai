@@ -3,26 +3,40 @@ import "./App.css";
 
 function App() {
   const [resume, setResume] = useState("");
-  const [feedback, setFeedback] = useState("");
+  const [feedback, setFeedback] = useState([]);
+  const [strengths, setStrengths] = useState([]);
 
   const analyzeResume = () => {
     let suggestions = [];
+    let strongPoints = [];
 
-    if (!resume.toLowerCase().includes("react")) {
-      suggestions.push("Consider adding React projects or experience.");
+    const text = resume.toLowerCase();
+
+    // Suggestions
+    if (!text.includes("react")) {
+      suggestions.push("Consider adding React projects or hands-on experience.");
+    } else {
+      strongPoints.push("Good exposure to React.");
     }
-    if (!resume.toLowerCase().includes("api")) {
-      suggestions.push("Mention API integration or backend experience.");
+
+    if (!text.includes("api")) {
+      suggestions.push("Mention API integration or backend development experience.");
+    } else {
+      strongPoints.push("Backend/API integration experience is visible.");
     }
-    if (!resume.toLowerCase().includes("project")) {
+
+    if (!text.includes("project")) {
       suggestions.push("Add 2–3 strong personal or academic projects.");
+    } else {
+      strongPoints.push("Strong project-based learning.");
     }
 
     if (suggestions.length === 0) {
-      setFeedback("Great resume! Your profile looks strong for entry-level roles.");
-    } else {
-      setFeedback(suggestions.join(" "));
+      suggestions.push("Your resume looks strong for entry-level software roles.");
     }
+
+    setFeedback(suggestions);
+    setStrengths(strongPoints);
   };
 
   return (
@@ -43,8 +57,29 @@ function App() {
         Analyze Resume
       </button>
 
-      <p style={{ marginTop: "20px" }}><b>Feedback:</b></p>
-      <p>{feedback}</p>
+      {/* Strengths Section */}
+      {strengths.length > 0 && (
+        <>
+          <p style={{ marginTop: "20px" }}><b>Strengths:</b></p>
+          <ul>
+            {strengths.map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {/* Feedback Section */}
+      {feedback.length > 0 && (
+        <>
+          <p><b>Suggestions:</b></p>
+          <ul>
+            {feedback.map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }
